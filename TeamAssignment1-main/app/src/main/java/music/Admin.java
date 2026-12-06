@@ -16,12 +16,9 @@ public class Admin extends User {
                 + " memiliki akses menambahkan dan melihat lagu.");
     }
 
-    // Admin menambahkan lagu ke playlist
+    // Admin menambahkan lagu ke playlist (disimpan ke array di class Playlist)
     public void tambahLagu(Playlist playlist, Song song) {
-
-        System.out.println("\nAdmin " + getName()
-                + " sedang menambahkan lagu.");
-
+        System.out.print("Admin " + getName() + ": ");
         playlist.tambahLagu(song);
     }
 
