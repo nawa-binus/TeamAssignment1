@@ -1,10 +1,9 @@
-
 package music;
 
-// Member merupakan child class dari User
+// Member (Pengguna Playlist) merupakan child class dari User
 public class Member extends User {
 
-    // Constructor Member
+    // Constructor Member: nama diteruskan ke constructor User
     public Member(String name) {
         super(name);
     }
@@ -13,7 +12,7 @@ public class Member extends User {
     @Override
     public void tampilkanAkses() {
         System.out.println("Member " + getName()
-                + " memiliki akses melihat dan mencari lagu.");
+                + " memiliki akses melihat, mencari, melihat detail, dan menghitung rata-rata durasi lagu.");
     }
 
     // Member melihat seluruh daftar lagu
@@ -22,11 +21,22 @@ public class Member extends User {
     }
 
     // Member mencari lagu berdasarkan judul
-    public void cariLagu(Playlist playlist, String title) {
-
+    public Lagu cariLagu(Playlist playlist, String judul) {
         System.out.println("\nMember " + getName()
-                + " sedang mencari lagu.");
+                + " mencari lagu \"" + judul + "\".");
+        return playlist.cariLagu(judul);
+    }
 
-        playlist.cariLagu(title);
+    // Member melihat detail lagu tertentu berdasarkan nomor urut
+    public void lihatDetailLagu(Playlist playlist, int nomor) {
+        playlist.tampilkanDetail(nomor);
+    }
+
+    // Member menghitung rata-rata durasi lagu di playlist
+    public double hitungRataRataDurasi(Playlist playlist) {
+        double rataRata = playlist.hitungRataRataDurasi();
+        System.out.printf("%nRata-rata durasi %d lagu: %.2f menit%n",
+                playlist.getJumlahLagu(), rataRata);
+        return rataRata;
     }
 }
